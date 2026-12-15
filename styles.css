@@ -1,0 +1,1668 @@
+:root {
+  --navy: #0f2547;
+  --navy-light: #1c3d72;
+  --accent: #2563eb;
+  --danger: #dc2626;
+  --amber-bg: #fffbeb;
+  --amber-border: #d97706;
+  --bg-app: #eef2f7;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border-color: #64748b;
+  --border-light: #cbd5e1;
+  --banner-bg: #f1f5f9;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+/* ==================== 頂部操作列與分頁籤 ==================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 37, 71, 0.2);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 8px;
+  flex-wrap: wrap;
+}
+
+.header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.save-badge {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 38px;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-outline-danger {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fecaca;
+  border: 1px solid rgba(254, 202, 202, 0.45);
+}
+
+.btn-outline-danger:hover {
+  background: rgba(220, 38, 38, 0.25);
+}
+
+.tab-bar {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 4px;
+  padding: 0 10px 8px;
+  background: var(--navy);
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 36px;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+/* ==================== 頁面容器 ==================== */
+.pages-container {
+  max-width: 860px;
+  margin: 12px auto 84px;
+  padding: 0 10px;
+}
+
+.pdf-page {
+  display: none;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  padding: 18px 14px 24px;
+}
+
+.pdf-page.active {
+  display: block;
+}
+
+/* ==================== 共用標題與表單元素 ==================== */
+.page-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.page-banner {
+  display: inline-block;
+  border: 1.5px solid #334155;
+  border-left: 5px solid var(--navy);
+  background: var(--banner-bg);
+  padding: 5px 16px;
+  margin-bottom: 12px;
+}
+
+.page-banner-row .page-banner {
+  margin-bottom: 0;
+}
+
+.page-banner span {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+}
+
+.sub-banner {
+  margin-top: 20px;
+}
+
+.sub-heading {
+  margin: 12px 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.table-title {
+  margin: 10px 0 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.line-input {
+  border: none;
+  border-bottom: 1.5px solid var(--border-color);
+  background: transparent;
+  padding: 5px 6px;
+  font-size: 16px;
+  color: var(--text-main);
+  min-height: 36px;
+  width: 100%;
+  outline: none;
+  border-radius: 0;
+}
+
+.line-input:focus {
+  border-bottom-color: var(--accent);
+  background: #f8fafc;
+}
+
+.full-line-input {
+  display: block;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  padding: 5px 6px;
+  font-size: 16px;
+  min-height: 34px;
+  margin-top: 6px;
+  outline: none;
+}
+
+.box-input {
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  padding: 5px 6px;
+  font-size: 16px;
+  color: var(--text-main);
+  min-height: 36px;
+  width: 100%;
+  outline: none;
+  border-radius: 3px;
+}
+
+.box-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.box-dashed {
+  border-style: dashed;
+}
+
+.num-input {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-line {
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 15px;
+  color: var(--text-main);
+  width: 64px;
+  min-height: 28px;
+  text-align: center;
+  outline: none;
+}
+
+.mini-line.w-xs {
+  width: 44px;
+}
+
+.mini-line.w-sm {
+  width: 58px;
+}
+
+.mini-line.w-md {
+  width: 82px;
+}
+
+.mini-box {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 15px;
+  width: 60px;
+  background: #fff;
+}
+
+/* 帶前綴 $ 或後綴 單位 的輸入框 */
+.prefixed-box,
+.suffixed-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.box-prefix {
+  position: absolute;
+  left: 6px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prefixed-box .box-input {
+  padding-left: 18px;
+}
+
+.box-suffix {
+  position: absolute;
+  right: 6px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.suffixed-box .box-input {
+  padding-right: 34px;
+}
+
+/* 自動計算與手動覆寫狀態 */
+.auto-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.inline-auto {
+  display: inline-flex;
+  width: auto;
+}
+
+input.is-manual {
+  background-color: var(--amber-bg) !important;
+  border-color: var(--amber-border) !important;
+}
+
+.recalc-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--amber-border);
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auto-input-wrap.has-manual .recalc-btn {
+  display: inline-flex;
+}
+
+.btn-mini-reset {
+  background: #f1f5f9;
+  color: var(--navy);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-mini-reset:hover {
+  background: #e2e8f0;
+}
+
+/* 菱形分隔線 */
+.diamond-divider {
+  height: 12px;
+  margin: 16px 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 4px,
+    #94a3b8 4px,
+    #94a3b8 10px,
+    transparent 10px,
+    transparent 14px
+  );
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.65;
+}
+
+/* ==================== 第 1 頁：封面 ==================== */
+.cover-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68vh;
+  padding: 36px 12px 24px;
+  text-align: center;
+}
+
+.cover-main-title {
+  margin: 0 0 18px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #1e293b;
+}
+
+.cover-diamond {
+  width: 14px;
+  height: 14px;
+  background: #475569;
+  transform: rotate(45deg);
+  margin: 0 auto 18px;
+}
+
+.conf-en {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #334155;
+}
+
+.conf-zh {
+  font-size: 1.05rem;
+  letter-spacing: 0.35em;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.cover-info-box {
+  width: 100%;
+  max-width: 460px;
+  margin: 36px auto;
+  padding: 26px 22px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  text-align: left;
+  border-radius: 6px;
+}
+
+.cover-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cover-field-row:last-child {
+  margin-bottom: 0;
+}
+
+.cover-label {
+  flex: 0 0 132px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.date-y {
+  width: 64px;
+  text-align: center;
+}
+
+.date-md {
+  width: 42px;
+  text-align: center;
+}
+
+.cover-bottom-spacer {
+  height: 48px;
+}
+
+/* ==================== 第 2 頁：基本資料 ==================== */
+.profile-block {
+  margin-bottom: 16px;
+}
+
+.form-grid-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.inline-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.inline-field label,
+.inline-field .field-lbl,
+.inline-field .unit {
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.f-gender {
+  flex: 0 1 120px;
+}
+
+.f-birth {
+  flex: 1 1 260px;
+}
+
+.f-addr {
+  flex: 2 1 300px;
+}
+
+.f-tel {
+  flex: 1 1 170px;
+}
+
+.screen-summary-card {
+  background: #f0f7ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 14px 0;
+}
+
+.summary-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.summary-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.summary-item label {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* 理財方式勾選框 */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin: 8px 0 12px;
+}
+
+@media (min-width: 600px) {
+  .checkbox-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.chk-item,
+.chk-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  user-select: none;
+}
+
+.chk-inline {
+  margin: 0 4px;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #334155;
+  border-radius: 2px;
+  background: #ffffff;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 11px;
+  border: solid #0f2547;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+
+/* 表格共用 */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 560px;
+}
+
+.pdf-table th,
+.pdf-table td {
+  border: 1px solid #334155;
+  padding: 3px 4px;
+  vertical-align: middle;
+}
+
+.pdf-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: center;
+  padding: 6px 4px;
+}
+
+.cell-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  padding: 4px;
+  min-height: 30px;
+  outline: none;
+}
+
+.birth-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.82rem;
+  border: none !important;
+}
+
+.family-table td.birth-cell {
+  display: table-cell;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid #334155 !important;
+}
+
+.cell-date-y {
+  width: 40px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 14px;
+  outline: none;
+}
+
+.cell-date-md {
+  width: 24px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 14px;
+  outline: none;
+}
+
+.col-rel { width: 12%; }
+.col-name { width: 16%; }
+.col-birth { width: 25%; }
+.col-age { width: 9%; }
+.col-occ { width: 18%; }
+.col-note { width: 20%; }
+
+/* ==================== 第 3 & 4 頁：分析網格 ==================== */
+.analysis-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grid-header-row,
+.grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 125px 125px;
+  gap: 8px;
+  align-items: center;
+}
+
+.grid-header-row {
+  border-bottom: 1.5px solid #334155;
+  padding-bottom: 6px;
+  margin-bottom: 2px;
+}
+
+.section-lead {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--navy);
+}
+
+.col-val {
+  text-align: center;
+}
+
+.col-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.col-main {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.col-desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.col-desc.full-span {
+  grid-column: 1 / -1;
+}
+
+.indent-desc {
+  padding-left: 16px;
+}
+
+.grid-subhead {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-light);
+  color: var(--navy);
+}
+
+.grid-cat-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #334155;
+  margin-top: 4px;
+}
+
+.total-row {
+  background: #f8fafc;
+  padding: 4px 0;
+  border-radius: 4px;
+}
+
+.gap-row {
+  background: #fef2f2;
+}
+
+.screen-helper-bar {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+}
+
+.helper-title {
+  font-weight: 600;
+  color: #0369a1;
+  margin-bottom: 6px;
+}
+
+.helper-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.p4-footer-note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* 重大傷病區 */
+.ci-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ci-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ci-label {
+  flex: 1 1 220px;
+  font-size: 0.92rem;
+}
+
+.ci-fields {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ci-split {
+  flex-wrap: wrap;
+}
+
+.ci-split label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 130px;
+  font-size: 0.88rem;
+}
+
+.ci-inline-box {
+  flex: 1;
+  min-width: 72px;
+}
+
+.ci-med-box {
+  max-width: 160px;
+}
+
+/* 手機窄螢幕優化（< 560px） */
+@media (max-width: 560px) {
+  .grid-header-row,
+  .grid-row {
+    grid-template-columns: minmax(0, 1fr) 92px 92px;
+    gap: 5px;
+  }
+
+  .col-desc {
+    font-size: 0.84rem;
+  }
+
+  .box-input {
+    font-size: 15px;
+    padding: 4px 4px;
+  }
+
+  .prefixed-box .box-input {
+    padding-left: 14px;
+  }
+
+  .suffixed-box .box-input {
+    padding-right: 26px;
+  }
+
+  .box-suffix {
+    font-size: 0.7rem;
+    right: 3px;
+  }
+
+  .cover-field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cover-label {
+    flex: none;
+  }
+}
+
+/* ==================== 第 5 頁：遺產稅 ==================== */
+.tax-switch-bar {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.tax-switch-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.seg-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.seg-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.estate-unit-header {
+  text-align: right;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.estate-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.estate-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) 150px;
+  gap: 8px;
+  align-items: center;
+}
+
+.estate-row .e-wide {
+  grid-column: 1 / 3;
+}
+
+.estate-subhead {
+  font-weight: 700;
+  margin-top: 6px;
+  color: var(--navy);
+}
+
+.indent-e {
+  padding-left: 16px;
+}
+
+.right-align {
+  text-align: right;
+}
+
+.inline-select {
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  font-size: 15px;
+  padding: 2px 4px;
+  color: var(--text-main);
+  outline: none;
+}
+
+.tax-formula-box {
+  border: 1.5px solid #334155;
+  padding: 10px 12px;
+  margin: 14px 0;
+  background: #f8fafc;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.formula-calc-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.estate-plan-block {
+  margin: 12px 0;
+}
+
+.estate-plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.plan-amt-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.estate-gap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.estate-gap-row .e-val {
+  width: 170px;
+}
+
+.memo-box {
+  border: 1.5px solid #334155;
+  padding: 8px 10px;
+  margin-top: 12px;
+}
+
+.memo-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.memo-textarea {
+  width: 100%;
+  border: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  outline: none;
+  background: transparent;
+}
+
+.legal-footnote {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .estate-row {
+    grid-template-columns: 1fr 125px;
+  }
+
+  .estate-row .e-param {
+    grid-column: 1 / 2;
+    padding-left: 16px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .estate-row .e-val {
+    grid-column: 2 / 3;
+    grid-row: span 1;
+  }
+
+  .estate-row .e-wide {
+    grid-column: 1 / 2;
+  }
+
+  .segmented-control {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 第 6 頁：需求總覽 ==================== */
+.priority-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 520px) {
+  .priority-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.priority-col-head {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.priority-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.p-num {
+  width: 18px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.overview-unit {
+  text-align: right;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+.overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.overview-table th,
+.overview-table td {
+  padding: 5px 4px;
+  vertical-align: middle;
+}
+
+.ov-item-col {
+  width: 24%;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.ov-person-head {
+  border-bottom: 1.5px solid #334155;
+  text-align: center;
+  font-size: 0.94rem;
+}
+
+.overview-table thead tr:nth-child(2) th {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ov-label {
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.ov-total-row td {
+  border-top: 1px dashed #64748b;
+  padding-top: 8px;
+}
+
+.ov-budget-row td {
+  padding-top: 10px;
+}
+
+.ov-dots {
+  border-bottom: 1px dotted #94a3b8;
+}
+
+.p6-memo {
+  margin-top: 18px;
+}
+
+/* ==================== 第 7 頁：轉介紹 ==================== */
+.referral-intro {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 8px 0 14px;
+}
+
+.referral-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.referral-card {
+  min-width: 520px;
+}
+
+.referral-card thead th {
+  background: #f1f5f9;
+  letter-spacing: 0.35em;
+  font-size: 0.94rem;
+}
+
+.ref-lbl {
+  width: 15%;
+  background: #f8fafc;
+  font-size: 0.84rem;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ref-val {
+  width: 22%;
+}
+
+.ref-val-sm {
+  width: 11%;
+}
+
+.ref-tel-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none !important;
+}
+
+.referral-card td.ref-tel-cell {
+  display: flex;
+  border: 1px solid #334155 !important;
+  border-top: none !important;
+  border-left: none !important;
+}
+
+.ref-tel-cell span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* ==================== 底部步驟切換列 ==================== */
+.step-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: #ffffff;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.btn-step {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 8px 16px;
+}
+
+.btn-step:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ==================== @media print：A4 直向 7 頁精準還原 ==================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 11mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .pages-container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pdf-page {
+    display: block !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+  }
+
+  .pdf-page.last-page {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* 清除手動覆寫的黃色螢幕提示，保留純白列印 */
+  input.is-manual {
+    background-color: transparent !important;
+    border-color: #333333 !important;
+  }
+
+  input, textarea, select {
+    color: #000000 !important;
+    box-shadow: none !important;
+    font-size: 9.5pt !important;
+  }
+
+  .inline-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border-bottom: 1px solid #333 !important;
+    padding: 0 2px;
+  }
+
+  /* 確保空欄位高度絕不塌陷 */
+  .line-input {
+    min-height: 18px !important;
+    height: 19px !important;
+    padding: 1px 4px !important;
+    border-bottom: 1px solid #333333 !important;
+  }
+
+  .full-line-input {
+    min-height: 20px !important;
+    height: 20px !important;
+    padding: 1px 4px !important;
+    border-bottom: 1px solid #333333 !important;
+  }
+
+  .box-input {
+    min-height: 19px !important;
+    height: 20px !important;
+    padding: 1px 4px !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+  }
+
+  .prefixed-box .box-input {
+    padding-left: 13px !important;
+  }
+
+  .suffixed-box .box-input {
+    padding-right: 26px !important;
+  }
+
+  .box-prefix {
+    left: 4px;
+    font-size: 8.5pt;
+    color: #000 !important;
+  }
+
+  .box-suffix {
+    right: 4px;
+    font-size: 8pt;
+    color: #000 !important;
+  }
+
+  .mini-line {
+    min-height: 16px !important;
+    height: 16px !important;
+    padding: 0 2px !important;
+    border-bottom: 1px solid #333333 !important;
+  }
+
+  .page-banner {
+    border: 1.5px solid #222222 !important;
+    border-left: 4px solid #222222 !important;
+    background: #f2f2f2 !important;
+    padding: 3px 12px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .page-banner span {
+    font-size: 13pt !important;
+    color: #000000 !important;
+  }
+
+  .sub-banner {
+    margin-top: 10px !important;
+  }
+
+  .sub-heading {
+    font-size: 10.5pt !important;
+    color: #000000 !important;
+    margin: 6px 0 4px !important;
+  }
+
+  /* 第 1 頁封面 A4 置中 */
+  .cover-wrapper {
+    height: 268mm;
+    min-height: 268mm;
+    padding: 36mm 10mm 20mm;
+  }
+
+  .cover-main-title {
+    font-size: 30pt !important;
+    color: #000000 !important;
+  }
+
+  .cover-info-box {
+    max-width: 135mm;
+    padding: 12mm 10mm;
+    border: 2px solid #888888;
+    background: #ffffff;
+  }
+
+  .cover-field-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    margin-bottom: 8mm !important;
+  }
+
+  .cover-label {
+    flex: 0 0 115px !important;
+    font-size: 10.5pt !important;
+    color: #000000 !important;
+  }
+
+  /* 第 2 頁基本資料 */
+  .profile-block {
+    margin-bottom: 8px;
+  }
+
+  .form-grid-line {
+    gap: 4px 10px;
+    margin-bottom: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 5px 8px !important;
+  }
+
+  input[type="checkbox"] {
+    width: 12px !important;
+    height: 12px !important;
+    border: 1px solid #000000 !important;
+  }
+
+  input[type="checkbox"]:checked::after {
+    left: 3px !important;
+    top: 0px !important;
+    width: 4px !important;
+    height: 8px !important;
+    border-color: #000000 !important;
+    border-width: 0 2px 2px 0 !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+  }
+
+  .pdf-table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .pdf-table th,
+  .pdf-table td {
+    border: 1px solid #333333 !important;
+    padding: 2px 3px !important;
+  }
+
+  .family-table tbody tr {
+    height: 8.5mm !important;
+  }
+
+  .cell-input {
+    min-height: 22px !important;
+    height: 22px !important;
+    padding: 1px 2px !important;
+  }
+
+  /* 第 3 頁 & 第 4 頁精簡行高確保單頁完整不溢出 */
+  .analysis-grid {
+    gap: 2.5px !important;
+  }
+
+  .grid-header-row,
+  .grid-row {
+    grid-template-columns: minmax(0, 1fr) 98px 98px !important;
+    gap: 6px !important;
+  }
+
+  .col-desc {
+    font-size: 8.6pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .grid-subhead {
+    margin-top: 5px !important;
+    padding-top: 3px !important;
+    font-size: 9pt !important;
+  }
+
+  .total-row, .gap-row {
+    background: transparent !important;
+    padding: 1px 0 !important;
+  }
+
+  #page-4 .analysis-grid {
+    gap: 1.8px !important;
+  }
+
+  #page-4 .box-input {
+    min-height: 16px !important;
+    height: 17px !important;
+    font-size: 8.5pt !important;
+  }
+
+  #page-4 .col-desc {
+    font-size: 8pt !important;
+    line-height: 1.18 !important;
+  }
+
+  #page-4 .mini-line {
+    min-height: 14px !important;
+    height: 14px !important;
+    font-size: 8pt !important;
+  }
+
+  #page-4 .p4-footer-note {
+    margin-top: 5px !important;
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 第 3 頁重大傷病 */
+  .ci-grid {
+    gap: 3px !important;
+    margin-top: 4px !important;
+  }
+
+  .ci-row {
+    flex-wrap: nowrap !important;
+  }
+
+  .ci-label {
+    flex: 0 0 190px !important;
+    font-size: 8.6pt !important;
+  }
+
+  /* 第 5 頁遺產稅 */
+  .estate-grid {
+    gap: 3px !important;
+  }
+
+  .estate-row {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) 128px !important;
+    gap: 6px !important;
+  }
+
+  .estate-row .e-param {
+    grid-column: auto !important;
+    padding-left: 0 !important;
+    font-size: 8.8pt !important;
+    color: #000 !important;
+  }
+
+  .estate-row .e-val {
+    grid-column: auto !important;
+  }
+
+  .estate-row .e-wide {
+    grid-column: 1 / 3 !important;
+  }
+
+  .tax-formula-box {
+    margin: 8px 0 !important;
+    padding: 6px 8px !important;
+    background: #ffffff !important;
+    font-size: 8.8pt !important;
+  }
+
+  .estate-plan-block {
+    margin: 6px 0 !important;
+  }
+
+  .estate-gap-row {
+    margin: 6px 0 !important;
+  }
+
+  .memo-box {
+    margin-top: 8px !important;
+    padding: 6px 8px !important;
+  }
+
+  .memo-textarea {
+    resize: none !important;
+    min-height: 24mm !important;
+  }
+
+  /* 第 6 頁總覽 */
+  .priority-columns {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+  }
+
+  .overview-table {
+    min-width: 0 !important;
+  }
+
+  .p6-memo .memo-textarea {
+    min-height: 58mm !important;
+  }
+
+  /* 第 7 頁轉介紹（4 組完整框線） */
+  .referral-intro {
+    font-size: 9.5pt !important;
+    margin: 6px 0 10px !important;
+  }
+
+  .referral-list {
+    gap: 10px !important;
+  }
+
+  .referral-card {
+    min-width: 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .referral-card tbody tr {
+    height: 8.5mm !important;
+  }
+
+  .referral-card td.ref-tel-cell {
+    display: flex !important;
+    align-items: center !important;
+    height: 8.5mm !important;
+  }
+}
