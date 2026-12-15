@@ -27,6 +27,8 @@ html, body {
   background-color: var(--bg-app);
   color: var(--text-main);
   line-height: 1.45;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 /* ==================== 頂部操作列與分頁籤 ==================== */
@@ -300,39 +302,64 @@ html, body {
   background: #fff;
 }
 
-/* 帶前綴 $ 或後綴 單位 的輸入框 */
+/* 帶前綴 $ 或後綴 單位 的輸入框（Flex 外框結構，數字與單位絕不重疊） */
 .prefixed-box,
 .suffixed-box {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: #ffffff;
+  min-height: 38px;
+  overflow: hidden;
+}
+
+.prefixed-box:focus-within,
+.suffixed-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.prefixed-box.has-manual,
+.suffixed-box.has-manual {
+  background-color: var(--amber-bg);
+  border-color: var(--amber-border);
 }
 
 .box-prefix {
-  position: absolute;
-  left: 6px;
+  flex: 0 0 auto;
+  padding: 0 2px 0 6px;
   color: var(--text-muted);
   font-size: 0.88rem;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.prefixed-box .box-input {
-  padding-left: 18px;
+  user-select: none;
 }
 
 .box-suffix {
-  position: absolute;
-  right: 6px;
+  flex: 0 0 auto;
+  padding: 0 6px 0 3px;
   color: var(--text-muted);
   font-size: 0.78rem;
-  pointer-events: none;
-  z-index: 1;
+  white-space: nowrap;
+  user-select: none;
 }
 
+.prefixed-box .box-input,
 .suffixed-box .box-input {
-  padding-right: 34px;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 4px;
+}
+
+.prefixed-box .recalc-btn,
+.suffixed-box .recalc-btn {
+  margin: 0 4px 0 2px;
 }
 
 /* 自動計算與手動覆寫狀態 */
@@ -867,34 +894,72 @@ input[type="checkbox"]:checked::after {
   max-width: 160px;
 }
 
-/* 手機窄螢幕優化（< 560px） */
-@media (max-width: 560px) {
-  .grid-header-row,
-  .grid-row {
-    grid-template-columns: minmax(0, 1fr) 92px 92px;
-    gap: 5px;
+/* 手機窄螢幕優化（<= 640px）：徹底消除擁擠、切字與跑版 */
+@media screen and (max-width: 640px) {
+  .pages-container {
+    padding: 0 8px;
   }
 
-  .col-desc {
-    font-size: 0.84rem;
+  .pdf-page {
+    padding: 14px 10px 20px;
+  }
+
+  /* 第 3、4 頁：項目文字獨立一行，本人／配偶並排 50% 寬度 */
+  .grid-header-row {
+    display: none;
+  }
+
+  .analysis-grid {
+    gap: 2px;
+  }
+
+  .grid-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    padding: 8px 4px;
+    border-bottom: 1px solid #eef2f7;
+  }
+
+  .grid-row .col-desc {
+    grid-column: 1 / -1;
+    font-size: 0.92rem;
+    padding-left: 0;
+  }
+
+  .grid-row .col-val {
+    text-align: left;
+  }
+
+  .grid-row > .col-val:nth-child(2)::before {
+    content: "本人";
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .grid-row > .col-val:nth-child(3)::before {
+    content: "配偶";
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 3px;
+  }
+
+  .total-row {
+    padding: 8px 6px;
+    margin-top: 4px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .gap-row {
+    border-color: #fecaca;
   }
 
   .box-input {
-    font-size: 15px;
-    padding: 4px 4px;
-  }
-
-  .prefixed-box .box-input {
-    padding-left: 14px;
-  }
-
-  .suffixed-box .box-input {
-    padding-right: 26px;
-  }
-
-  .box-suffix {
-    font-size: 0.7rem;
-    right: 3px;
+    font-size: 16px;
   }
 
   .cover-field-row {
@@ -904,6 +969,188 @@ input[type="checkbox"]:checked::after {
 
   .cover-label {
     flex: none;
+  }
+
+  /* 第 5 頁遺產稅：清楚分行不擠壓 */
+  .estate-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .estate-row .e-label,
+  .estate-row .e-wide {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  .estate-row .e-param {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    text-align: left;
+  }
+
+  .estate-row .e-val {
+    grid-column: 1 / -1;
+  }
+
+  .estate-gap-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .estate-gap-row .e-val {
+    width: 100%;
+  }
+
+  .segmented-control {
+    grid-template-columns: 1fr;
+  }
+
+  /* 第 6 頁需求總覽：改為手機卡片式 2x2 格線，配偶不再被截斷 */
+  .overview-result-block .table-scroll {
+    overflow-x: visible;
+  }
+
+  .overview-table {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+
+  .overview-table thead {
+    display: none;
+  }
+
+  .overview-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .overview-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .overview-table tbody tr.ov-total-row {
+    background: #f8fafc;
+    border-color: var(--navy);
+  }
+
+  .overview-table tbody td {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .overview-table tbody td.ov-label {
+    grid-column: 1 / -1;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--navy);
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .overview-table tbody td.ov-dots {
+    display: none;
+  }
+
+  .overview-table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  /* 第 7 頁轉介紹：100% 滿版手機表單卡片，徹底消除右側跑版 */
+  .referral-card {
+    min-width: 0;
+    width: 100%;
+    display: block;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .referral-card thead,
+  .referral-card tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .referral-card thead tr {
+    display: block;
+    width: 100%;
+  }
+
+  .referral-card thead th {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #334155;
+    padding: 8px;
+  }
+
+  .referral-card tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .referral-card tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .referral-card tbody td {
+    display: flex;
+    align-items: center;
+    border: none !important;
+    padding: 4px 8px;
+    width: auto;
+  }
+
+  .referral-card tbody td.ref-lbl {
+    width: 100%;
+    background: #f8fafc;
+    text-align: left;
+    font-size: 0.78rem;
+    color: var(--navy);
+    padding: 5px 8px 2px;
+    border-top: 1px solid #f1f5f9 !important;
+  }
+
+  .referral-card tbody td:not(.ref-lbl) {
+    width: 100%;
+    padding: 2px 8px 6px;
+  }
+
+  .referral-card tbody td .cell-input {
+    border-bottom: 1px solid #cbd5e1;
+    border-radius: 0;
+    padding: 4px 2px;
+    min-height: 34px;
+    font-size: 16px;
+  }
+
+  .referral-card td.ref-tel-cell {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
   }
 }
 
@@ -1075,29 +1322,7 @@ input[type="checkbox"]:checked::after {
 }
 
 @media (max-width: 600px) {
-  .estate-row {
-    grid-template-columns: 1fr 125px;
-  }
-
-  .estate-row .e-param {
-    grid-column: 1 / 2;
-    padding-left: 16px;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-  }
-
-  .estate-row .e-val {
-    grid-column: 2 / 3;
-    grid-row: span 1;
-  }
-
-  .estate-row .e-wide {
-    grid-column: 1 / 2;
-  }
-
-  .segmented-control {
-    grid-template-columns: 1fr;
-  }
+  /* 已整合至上方 @media screen and (max-width: 640px) */
 }
 
 /* ==================== 第 6 頁：需求總覽 ==================== */
@@ -1341,6 +1566,53 @@ input[type="checkbox"]:checked::after {
     font-size: 9.5pt !important;
   }
 
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+  }
+
+  .prefixed-box,
+  .suffixed-box {
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+    min-height: 19px !important;
+    height: 20px !important;
+    background: #ffffff !important;
+  }
+
+  .prefixed-box .box-input,
+  .suffixed-box .box-input {
+    min-height: 17px !important;
+    height: 18px !important;
+    padding: 0 3px !important;
+    border: none !important;
+  }
+
+  .box-prefix {
+    padding: 0 2px 0 3px !important;
+    font-size: 8.5pt !important;
+    color: #000000 !important;
+  }
+
+  .box-suffix {
+    padding: 0 3px 0 2px !important;
+    font-size: 7.5pt !important;
+    color: #000000 !important;
+  }
+
+  #page-4 .prefixed-box,
+  #page-4 .suffixed-box {
+    min-height: 16px !important;
+    height: 17px !important;
+  }
+
+  #page-4 .prefixed-box .box-input,
+  #page-4 .suffixed-box .box-input {
+    min-height: 14px !important;
+    height: 15px !important;
+    font-size: 8.5pt !important;
+  }
+
   .inline-select {
     appearance: none;
     -webkit-appearance: none;
@@ -1369,26 +1641,6 @@ input[type="checkbox"]:checked::after {
     padding: 1px 4px !important;
     border: 1px solid #333333 !important;
     border-radius: 0 !important;
-  }
-
-  .prefixed-box .box-input {
-    padding-left: 13px !important;
-  }
-
-  .suffixed-box .box-input {
-    padding-right: 26px !important;
-  }
-
-  .box-prefix {
-    left: 4px;
-    font-size: 8.5pt;
-    color: #000 !important;
-  }
-
-  .box-suffix {
-    right: 4px;
-    font-size: 8pt;
-    color: #000 !important;
   }
 
   .mini-line {
