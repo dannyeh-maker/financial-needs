@@ -43,7 +43,7 @@
   const RESET_GROUPS = {
     'p2-income': ['p2_total_income', 'p2_total_saving'],
     p3: [
-      'p3_d1_s', 'p3_d2_s', 'p3_d3_s', 'p3_p1_s',
+      'p3_d1_s', 'p3_d2_s', 'p3_d3_s', 'p3_d4_s', 'p3_p1_s',
       'p3_demand_tot_s', 'p3_demand_tot_p',
       'p3_prep_tot_s', 'p3_prep_tot_p',
       'p3_fam_gap_s', 'p3_fam_gap_p',
@@ -197,9 +197,9 @@
     if (monthlyRaw === null || years === null || years <= 0) return null;
     // 輸入 >= 100 視為元/月（換算萬元），< 100 視為萬/月
     const monthlyWan = monthlyRaw >= 100 ? monthlyRaw / 10000 : monthlyRaw;
-    const annualWan = monthlyWan * 12;
-    const factor = ratePct !== null ? pvAnnuityFactor(ratePct, years) : years;
-    return factor !== null ? annualWan * factor : null;
+    const baseTotalWan = monthlyWan * 12 * years;
+    const compoundFactor = ratePct !== null ? Math.pow(1 + ratePct / 100, years) : 1;
+    return baseTotalWan * compoundFactor;
   }
 
   function calcPage3() {
@@ -214,18 +214,26 @@
       setAutoValue('p3_d2_s', livingVal);
     }
 
-    // 住宅基金（1）：優先取房貸總額，若未填總額則依剩餘年期 × 月付額計算
+    // 住宅基金（1）：優先依「剩餘年期 × 12 × 貸款月付額」計算（換算萬元），未填則改取房貸總額
     const mortTot = getNum('p3_mort_tot');
     const mortY = getNum('p3_mort_y');
     const mortM = getNum('p3_mort_m');
     let mortVal = null;
-    if (mortTot !== null) {
-      mortVal = mortTot >= 10000 ? mortTot / 10000 : mortTot;
-    } else if (mortM !== null && mortY !== null && mortY > 0) {
+    if (mortM !== null && mortY !== null && mortY > 0) {
       const mWan = mortM >= 100 ? mortM / 10000 : mortM;
       mortVal = mWan * 12 * mortY;
+    } else if (mortTot !== null) {
+      mortVal = mortTot >= 10000 ? mortTot / 10000 : mortTot;
     }
     setAutoValue('p3_d3_s', mortVal);
+
+    // 住宅基金（2）房租：房租元/月 × 12 × 年期（換算萬元）= 本人
+    const rentM = getNum('p3_rent_m');
+    const rentY = getNum('p3_rent_y');
+    const rentVal = (rentM !== null && rentY !== null && rentY > 0)
+      ? (rentM >= 100 ? rentM / 10000 : rentM) * 12 * rentY
+      : null;
+    setAutoValue('p3_d4_s', rentVal);
 
     // 社會保險給付（勞保身故金：月投保薪資 × 給付月數，預設滿2年為 35 個月，換算萬元）
     const laborSal = getNum('p3_labor_sal');

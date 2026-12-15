@@ -392,9 +392,15 @@
 
         <div class="grid-row">
           <div class="col-desc indent-desc">
-            <span>（2）房租 $</span><input type="text" id="p3_rent_m" class="mini-line" inputmode="decimal" /><span>元/月</span>
+            <span>（2）房租 $</span><input type="text" id="p3_rent_m" class="mini-line" inputmode="decimal" /><span>元/月；年期</span><input type="text" id="p3_rent_y" class="mini-line w-xs" inputmode="decimal" /><span>年</span>
           </div>
-          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d4_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val">
+            <div class="suffixed-box auto-input-wrap">
+              <input type="text" id="p3_d4_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
+              <button type="button" class="recalc-btn no-print" data-reset="p3_d4_s" title="重新自動計算">↻</button>
+            </div>
+          </div>
           <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d4_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
