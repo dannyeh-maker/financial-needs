@@ -639,12 +639,11 @@
     $('btn-prev').addEventListener('click', () => switchPage(activePage - 1));
     $('btn-next').addEventListener('click', () => switchPage(activePage + 1));
 
-    // 清空與列印
+    // 清空與列印（一鍵輸出 PDF）
     $('btn-clear').addEventListener('click', clearAllForm);
-    $('btn-print').addEventListener('click', () => {
-      recalculateAll();
-      saveState();
-      window.print();
+    $('btn-print').addEventListener('click', handlePrintPdf);
+    window.addEventListener('afterprint', () => {
+      document.title = '財務安全需求分析';
     });
 
     // 稅制切換
@@ -703,6 +702,40 @@
         saveState();
       }
     });
+  }
+
+  function handlePrintPdf() {
+    recalculateAll();
+    saveState();
+
+    // 自動展開多行備註框，避免列印時文字被截斷
+    document.querySelectorAll('#form-root textarea').forEach((ta) => {
+      if (ta.value.trim() !== '') {
+        ta.style.height = 'auto';
+        ta.style.height = `${ta.scrollHeight + 8}px`;
+      }
+    });
+
+    // 讓「另存為 PDF」預設檔名自動帶入客戶姓名
+    const clientName = ($('p1_client_name')?.value || $('p2_self_name')?.value || '').trim();
+    document.title = clientName ? `財務安全需求分析_${clientName}` : '財務安全需求分析';
+
+    // 偵測 LINE / FB / IG 等內建瀏覽器（部分內建瀏覽器會封鎖列印視窗）
+    const ua = navigator.userAgent || '';
+    const isInAppBrowser = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    if (isInAppBrowser) {
+      window.alert('偵測到您正在使用 App 內建瀏覽器，可能無法直接輸出 PDF。\n請點右上角選單選擇「以預設瀏覽器（Chrome／Safari）開啟」，即可一鍵輸出 A4 PDF！');
+    }
+
+    if (typeof window.print !== 'function') {
+      window.alert('此瀏覽器不支援列印功能，請改用 Chrome 或 Safari 開啟本網頁。');
+      return;
+    }
+
+    // 延遲 60ms 確保版面重排與字值同步完成後再叫出列印視窗
+    setTimeout(() => {
+      window.print();
+    }, 60);
   }
 
   // ==================== PWA Service Worker 註冊 ====================
