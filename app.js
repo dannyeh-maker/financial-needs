@@ -46,8 +46,10 @@
       'p3_demand_tot_s', 'p3_demand_tot_p',
       'p3_prep_tot_s', 'p3_prep_tot_p',
       'p3_fam_gap_s', 'p3_fam_gap_p',
+      'p3_hh_demand', 'p3_hh_prep', 'p3_hh_gap',
       'p3_dis_gap_s', 'p3_dis_gap_p'
     ],
+    'p3-hh': ['p3_hh_demand', 'p3_hh_prep', 'p3_hh_gap'],
     p4: [
       'p4_cur_age_s', 'p4_cur_age_p',
       'p4_basic_fv_fac', 'p4_basic_fv_s', 'p4_basic_fv_p',
@@ -76,8 +78,10 @@
       'p6_ci_prep_s', 'p6_ci_gap_s',
       'p6_ret_prep_s', 'p6_ret_gap_s', 'p6_ret_prep_p', 'p6_ret_gap_p',
       'p6_tax_prep_s', 'p6_tax_gap_s',
-      'p6_tot_prep_s', 'p6_tot_gap_s', 'p6_tot_prep_p', 'p6_tot_gap_p'
-    ]
+      'p6_tot_prep_s', 'p6_tot_gap_s', 'p6_tot_prep_p', 'p6_tot_gap_p',
+      'p6_hh_prep', 'p6_hh_gap', 'p6_hh_budget'
+    ],
+    'p6-hh': ['p6_hh_prep', 'p6_hh_gap', 'p6_hh_budget']
   };
 
   let activePage = 1;
@@ -90,9 +94,15 @@
 
   function parseNum(raw) {
     if (raw === null || raw === undefined) return null;
-    const cleaned = String(raw).replace(/,/g, '').trim();
-    if (cleaned === '') return null;
-    const n = Number(cleaned);
+    // 自動轉換全形數字、小數點、負號與逗號，避免手機輸入法導致加總失效
+    const normalized = String(raw)
+      .replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/．/g, '.')
+      .replace(/－/g, '-')
+      .replace(/[,，\s]/g, '')
+      .trim();
+    if (normalized === '') return null;
+    const n = Number(normalized);
     return Number.isFinite(n) ? n : null;
   }
 
@@ -199,17 +209,22 @@
       const finalDemand = getNum(`p3_demand_tot_${k}`);
       const finalPrep = getNum(`p3_prep_tot_${k}`);
       const famGap = (finalDemand !== null || finalPrep !== null)
-        ? (finalDemand ?? 0) - (finalPrep ?? 0)
+        ? Math.max(0, (finalDemand ?? 0) - (finalPrep ?? 0))
         : null;
       setAutoValue(`p3_fam_gap_${k}`, famGap);
 
       const disNeed = getNum(`p3_dis_need_${k}`);
       const disIns = getNum(`p3_dis_ins_${k}`);
       const disGap = (disNeed !== null || disIns !== null)
-        ? (disNeed ?? 0) - (disIns ?? 0)
+        ? Math.max(0, (disNeed ?? 0) - (disIns ?? 0))
         : null;
       setAutoValue(`p3_dis_gap_${k}`, disGap);
     });
+
+    // 左右加總：家庭保障（本人＋配偶）
+    setAutoValue('p3_hh_demand', sumIds(['p3_demand_tot_s', 'p3_demand_tot_p']));
+    setAutoValue('p3_hh_prep', sumIds(['p3_prep_tot_s', 'p3_prep_tot_p']));
+    setAutoValue('p3_hh_gap', sumIds(['p3_fam_gap_s', 'p3_fam_gap_p']));
   }
 
   function calcPage4() {
@@ -249,13 +264,19 @@
     const lrSavRate = getNum('p4_lr_sav_r');
     const basicPvVal = getNum('p4_basic_pv_fac');
     const qualPvVal = getNum('p4_qual_pv_fac');
+    const manualBasicFvFac = getNum('p4_basic_fv_fac');
+    const manualQualFvFac = getNum('p4_qual_fv_fac');
+    const manualStkFac = getNum('p4_va_stk_fac');
+    const manualFundFac = getNum('p4_va_fund_fac');
+    const manualSecFac = getNum('p4_va_sec_fac');
+    const pensionTerm = basicTerm ?? qualTerm ?? 1;
 
     ['s', 'p'].forEach((k) => {
       const n = nMap[k];
 
-      // 基本生活複利終值與小計
+      // 基本生活複利終值與小計（支援左側手動輸入之複利終值係數）
       const basicYr = getNum(`p4_basic_yr_${k}`);
-      const basicFvFac = fvFactor(basicInf, n);
+      const basicFvFac = fvFactor(basicInf, n) ?? manualBasicFvFac;
       setAutoValue(`p4_basic_fv_${k}`, (basicYr !== null && basicFvFac !== null) ? basicYr * basicFvFac : null);
 
       const basicAnnual = getNum(`p4_basic_fv_${k}`) ?? basicYr;
@@ -264,7 +285,7 @@
 
       // 優質生活複利終值與小計
       const qualYr = getNum(`p4_qual_yr_${k}`);
-      const qualFvFac = fvFactor(qualInf, n);
+      const qualFvFac = fvFactor(qualInf, n) ?? manualQualFvFac;
       setAutoValue(`p4_qual_fv_${k}`, (qualYr !== null && qualFvFac !== null) ? qualYr * qualFvFac : null);
 
       const qualAnnual = getNum(`p4_qual_fv_${k}`) ?? qualYr;
@@ -282,10 +303,10 @@
       const savVal = getNum(`p4_lr_sav_fv_${k}`) ?? lrSav;
       const socLump = getNum(`p4_lr_soc_lump_${k}`);
       const socAnnRaw = getNum(`p4_lr_soc_ann_${k}`);
-      const socAnn = socAnnRaw !== null ? socAnnRaw * (basicTerm ?? 1) : null;
+      const socAnn = socAnnRaw !== null ? socAnnRaw * pensionTerm : null;
       const coLump = getNum(`p4_lr_co_lump_${k}`);
       const coAnnRaw = getNum(`p4_lr_co_ann_${k}`);
-      const coAnn = coAnnRaw !== null ? coAnnRaw * (basicTerm ?? 1) : null;
+      const coAnn = coAnnRaw !== null ? coAnnRaw * pensionTerm : null;
       const lrIns = getNum(`p4_lr_ins_${k}`);
       const lrOther = getNum(`p4_lr_other_${k}`);
 
@@ -293,15 +314,15 @@
 
       // 變動性資產
       const stk = getNum(`p4_va_stk_${k}`);
-      const stkFac = fvFactor(stkRate, n);
+      const stkFac = fvFactor(stkRate, n) ?? manualStkFac;
       setAutoValue(`p4_va_stk_fv_${k}`, (stk !== null && stkFac !== null) ? stk * stkFac : null);
 
       const fund = getNum(`p4_va_fund_${k}`);
-      const fundFac = fvAnnuityFactor(fundRate, n);
+      const fundFac = fvAnnuityFactor(fundRate, n) ?? manualFundFac;
       setAutoValue(`p4_va_fund_fv_${k}`, (fund !== null && fundFac !== null) ? fund * fundFac : null);
 
       const sec = getNum(`p4_va_sec_${k}`);
-      const secFac = fvFactor(secRate, n);
+      const secFac = fvFactor(secRate, n) ?? manualSecFac;
       setAutoValue(`p4_va_sec_fv_${k}`, (sec !== null && secFac !== null) ? sec * secFac : null);
 
       const vaSub = sumValues([
@@ -313,13 +334,13 @@
       ]);
       setAutoValue(`p4_va_sub_${k}`, vaSub);
 
-      // 已備總額 & 不足額度
+      // 已備總額 & 不足額度（已備大於所需時不足額為 0）
       setAutoValue(`p4_prep_tot_${k}`, sumIds([`p4_lr_sub_${k}`, `p4_va_sub_${k}`]));
 
       const finalNeed = getNum(`p4_need_tot_${k}`);
       const finalPrep = getNum(`p4_prep_tot_${k}`);
       const retGap = (finalNeed !== null || finalPrep !== null)
-        ? (finalNeed ?? 0) - (finalPrep ?? 0)
+        ? Math.max(0, (finalNeed ?? 0) - (finalPrep ?? 0))
         : null;
       setAutoValue(`p4_ret_gap_${k}`, retGap);
     });
@@ -408,7 +429,7 @@
     const finalTax = getNum('p5_tax_due');
     const planAmt = getNum('p5_plan_amt');
     const taxGap = (finalTax !== null || planAmt !== null)
-      ? (finalTax ?? 0) - (planAmt ?? 0)
+      ? Math.max(0, (finalTax ?? 0) - (planAmt ?? 0))
       : null;
     setAutoValue('p5_tax_gap', taxGap);
   }
@@ -436,7 +457,7 @@
     setAutoValue('p6_tax_prep_s', getNum('p5_plan_amt'));
     setAutoValue('p6_tax_gap_s', getNum('p5_tax_gap'));
 
-    // 總覽合計
+    // 總覽上下合計（本人／配偶各自垂直加總）
     setAutoValue('p6_tot_prep_s', sumIds([
       'p6_fam_prep_s', 'p6_inc_prep_s', 'p6_ci_prep_s', 'p6_ret_prep_s', 'p6_tax_prep_s'
     ]));
@@ -449,6 +470,11 @@
     setAutoValue('p6_tot_gap_p', sumIds([
       'p6_fam_gap_p', 'p6_inc_gap_p', 'p6_ci_gap_p', 'p6_ret_gap_p', 'p6_tax_gap_p'
     ]));
+
+    // 總覽左右合計（本人＋配偶家庭總計）
+    setAutoValue('p6_hh_prep', sumIds(['p6_tot_prep_s', 'p6_tot_prep_p']));
+    setAutoValue('p6_hh_gap', sumIds(['p6_tot_gap_s', 'p6_tot_gap_p']));
+    setAutoValue('p6_hh_budget', sumIds(['p6_budget_s', 'p6_budget_p']));
   }
 
   function recalculateAll() {

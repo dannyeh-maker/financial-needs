@@ -508,6 +508,37 @@
         </div>
       </div>
 
+      <!-- 手機畫面左右加總：家庭保障（本人＋配偶）即時合計，列印時隱藏 -->
+      <div class="screen-summary-card no-print">
+        <div class="summary-card-head">
+          <span>家庭保障左右合計（本人＋配偶，單位：萬元）</span>
+          <button type="button" class="btn-mini-reset" data-reset-group="p3-hh">↻ 重新計算</button>
+        </div>
+        <div class="summary-card-grid">
+          <div class="summary-item">
+            <label for="p3_hh_demand">家庭總需求合計（萬）</label>
+            <div class="auto-input-wrap">
+              <input type="text" id="p3_hh_demand" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <button type="button" class="recalc-btn" data-reset="p3_hh_demand" title="恢復自動加總">↻</button>
+            </div>
+          </div>
+          <div class="summary-item">
+            <label for="p3_hh_prep">家庭總準備合計（萬）</label>
+            <div class="auto-input-wrap">
+              <input type="text" id="p3_hh_prep" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <button type="button" class="recalc-btn" data-reset="p3_hh_prep" title="恢復自動加總">↻</button>
+            </div>
+          </div>
+          <div class="summary-item">
+            <label for="p3_hh_gap">家庭總不足額合計（萬）</label>
+            <div class="auto-input-wrap">
+              <input type="text" id="p3_hh_gap" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <button type="button" class="recalc-btn" data-reset="p3_hh_gap" title="恢復自動加總">↻</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 保護工作收入需求分析 -->
       <div class="page-banner sub-banner"><span>保護工作收入需求分析</span></div>
       <div class="analysis-grid compact-grid">
@@ -1362,6 +1393,37 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- 手機畫面左右加總：需求總覽（本人＋配偶）家庭合計，列印時隱藏 -->
+        <div class="screen-summary-card no-print">
+          <div class="summary-card-head">
+            <span>全家庭左右合計（本人＋配偶，單位：萬元）</span>
+            <button type="button" class="btn-mini-reset" data-reset-group="p6-hh">↻ 重新計算</button>
+          </div>
+          <div class="summary-card-grid">
+            <div class="summary-item">
+              <label for="p6_hh_prep">家庭已準備總計（萬）</label>
+              <div class="auto-input-wrap">
+                <input type="text" id="p6_hh_prep" class="box-input num-input" inputmode="decimal" data-auto="true" />
+                <button type="button" class="recalc-btn" data-reset="p6_hh_prep" title="恢復自動加總">↻</button>
+              </div>
+            </div>
+            <div class="summary-item">
+              <label for="p6_hh_gap">家庭不足額度總計（萬）</label>
+              <div class="auto-input-wrap">
+                <input type="text" id="p6_hh_gap" class="box-input num-input" inputmode="decimal" data-auto="true" />
+                <button type="button" class="recalc-btn" data-reset="p6_hh_gap" title="恢復自動加總">↻</button>
+              </div>
+            </div>
+            <div class="summary-item">
+              <label for="p6_hh_budget">家庭解決方案預算合計（萬）</label>
+              <div class="auto-input-wrap">
+                <input type="text" id="p6_hh_budget" class="box-input num-input" inputmode="decimal" data-auto="true" />
+                <button type="button" class="recalc-btn" data-reset="p6_hh_budget" title="恢復自動加總">↻</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
