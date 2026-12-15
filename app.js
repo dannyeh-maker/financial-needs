@@ -43,7 +43,7 @@
   const RESET_GROUPS = {
     'p2-income': ['p2_total_income', 'p2_total_saving'],
     p3: [
-      'p3_d1_s', 'p3_d2_s', 'p3_d3_s', 'p3_d4_s', 'p3_p1_s',
+      'p3_d1_s', 'p3_d2_s', 'p3_d3_s', 'p3_d4_s', 'p3_d6_s', 'p3_p1_s',
       'p3_demand_tot_s', 'p3_demand_tot_p',
       'p3_prep_tot_s', 'p3_prep_tot_p',
       'p3_fam_gap_s', 'p3_fam_gap_p',
@@ -235,11 +235,17 @@
       : null;
     setAutoValue('p3_d4_s', rentVal);
 
-    // 社會保險給付（勞保身故金：月投保薪資 × 給付月數，預設滿2年為 35 個月，換算萬元）
+    // 貸款基金：貸款總額（自動換算萬元）= 本人
+    const loanTot = getNum('p3_loan_tot');
+    const loanVal = loanTot !== null ? (loanTot >= 10000 ? loanTot / 10000 : loanTot) : null;
+    setAutoValue('p3_d6_s', loanVal);
+
+    // 社會保險給付（勞保身故金：月投保薪資 × 給付月數，預設滿2年為 35 個月，自動換算萬元）
     const laborSal = getNum('p3_labor_sal');
     const laborMo = getNum('p3_labor_mo');
-    const laborVal = laborSal !== null
-      ? (laborSal * (laborMo ?? 35)) / 10000
+    const laborSalWan = laborSal !== null ? (laborSal >= 100 ? laborSal / 10000 : laborSal) : null;
+    const laborVal = laborSalWan !== null
+      ? laborSalWan * (laborMo ?? 35)
       : null;
     setAutoValue('p3_p1_s', laborVal);
 
@@ -708,11 +714,33 @@
       });
     });
 
-    // 表單輸入事件（含手動覆寫保護）
+    // 表單輸入事件（含手動覆寫保護；修改左側公式參數時自動解鎖對應本人欄位即時更新）
+    const FORMULA_UNLOCK_MAP = {
+      p3_filial_m: 'p3_d1_s', p3_filial_y: 'p3_d1_s', p3_filial_r: 'p3_d1_s',
+      p3_living_m: 'p3_d2_s', p3_living_y: 'p3_d2_s', p3_living_r: 'p3_d2_s',
+      p3_mort_tot: 'p3_d3_s', p3_mort_y: 'p3_d3_s', p3_mort_m: 'p3_d3_s',
+      p3_rent_m: 'p3_d4_s', p3_rent_y: 'p3_d4_s',
+      p3_loan_tot: 'p3_d6_s',
+      p3_labor_sal: 'p3_p1_s', p3_labor_mo: 'p3_p1_s',
+      p5_spouse_has: 'p5_ded_spouse',
+      p5_cnt_adult: 'p5_ded_adult',
+      p5_cnt_parent: 'p5_ded_parent',
+      p5_cnt_grand: 'p5_ded_grand',
+      p5_cnt_minor_c: 'p5_ded_minor_c',
+      p5_cnt_minor_s: 'p5_ded_minor_s',
+      p5_cnt_disab: 'p5_ded_disab'
+    };
+
     const root = $('form-root');
     const handleFieldEdit = (e) => {
       const el = e.target;
       if (!el || !el.id) return;
+
+      if (FORMULA_UNLOCK_MAP[el.id]) {
+        const targetId = FORMULA_UNLOCK_MAP[el.id];
+        manualOverrides.delete(targetId);
+        setManualVisual(targetId, false);
+      }
 
       if (el.dataset.auto === 'true') {
         manualOverrides.add(el.id);

@@ -416,7 +416,13 @@
           <div class="col-desc">
             <span>貸款基金（貸款總額 $</span><input type="text" id="p3_loan_tot" class="mini-line" inputmode="decimal" /><span>萬；剩餘年期</span><input type="text" id="p3_loan_y" class="mini-line w-xs" inputmode="decimal" /><span>年）</span>
           </div>
-          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d6_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val">
+            <div class="suffixed-box auto-input-wrap">
+              <input type="text" id="p3_d6_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
+              <button type="button" class="recalc-btn no-print" data-reset="p3_d6_s" title="重新自動計算">↻</button>
+            </div>
+          </div>
           <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d6_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
@@ -736,16 +742,18 @@
         <div class="grid-row total-row">
           <div class="col-desc"><strong>退休時基本生活需求小計</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_basic_sub_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_basic_sub_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_basic_sub_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_basic_sub_p" title="重新自動計算">↻</button>
             </div>
           </div>
@@ -786,16 +794,18 @@
         <div class="grid-row total-row">
           <div class="col-desc"><strong>退休後優質的生活費用小計</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_qual_sub_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_qual_sub_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_qual_sub_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_qual_sub_p" title="重新自動計算">↻</button>
             </div>
           </div>
@@ -804,16 +814,18 @@
         <div class="grid-row total-row">
           <div class="col-desc"><strong>所需退休養老基金總額</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_need_tot_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_need_tot_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_need_tot_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_need_tot_p" title="重新自動計算">↻</button>
             </div>
           </div>
@@ -885,16 +897,18 @@
         <div class="grid-row total-row">
           <div class="col-desc indent-desc"><strong>低風險資產小計</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_lr_sub_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_lr_sub_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_lr_sub_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_lr_sub_p" title="重新自動計算">↻</button>
             </div>
           </div>
@@ -989,16 +1003,18 @@
         <div class="grid-row total-row">
           <div class="col-desc indent-desc"><strong>變動性資產小計</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_va_sub_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_va_sub_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_va_sub_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_va_sub_p" title="重新自動計算">↻</button>
             </div>
           </div>
@@ -1007,16 +1023,18 @@
         <div class="grid-row total-row">
           <div class="col-desc"><strong>已備退休養老基金總額</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_prep_tot_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_prep_tot_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_prep_tot_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_prep_tot_p" title="重新自動計算">↻</button>
             </div>
           </div>
@@ -1025,16 +1043,18 @@
         <div class="grid-row total-row gap-row">
           <div class="col-desc"><strong>退休養老不足額度</strong></div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_ret_gap_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_ret_gap_s" title="重新自動計算">↻</button>
             </div>
           </div>
           <div class="col-val">
-            <div class="prefixed-box auto-input-wrap">
+            <div class="prefixed-box suffixed-box auto-input-wrap">
               <span class="box-prefix">$</span>
               <input type="text" id="p4_ret_gap_p" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
               <button type="button" class="recalc-btn no-print" data-reset="p4_ret_gap_p" title="重新自動計算">↻</button>
             </div>
           </div>
