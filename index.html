@@ -350,62 +350,80 @@
 
         <div class="grid-row">
           <div class="col-desc">
-            <span>孝養基金（$</span><input type="text" id="p3_filial_m" class="mini-line" inputmode="decimal" /><span>/月；保障</span><input type="text" id="p3_filial_y" class="mini-line w-xs" inputmode="decimal" /><span>年；預估淨報酬率</span><input type="text" id="p3_filial_r" class="mini-line w-xs" inputmode="decimal" /><span>%）</span>
+            <span>孝養基金（$</span><input type="text" id="p3_filial_m" class="mini-line" inputmode="decimal" /><span>元/月；保障</span><input type="text" id="p3_filial_y" class="mini-line w-xs" inputmode="decimal" /><span>年；預估淨報酬率</span><input type="text" id="p3_filial_r" class="mini-line w-xs" inputmode="decimal" /><span>%）</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d1_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d1_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val">
+            <div class="suffixed-box auto-input-wrap">
+              <input type="text" id="p3_d1_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
+              <button type="button" class="recalc-btn no-print" data-reset="p3_d1_s" title="重新自動計算">↻</button>
+            </div>
+          </div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d1_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc">
-            <span>家用基金（$</span><input type="text" id="p3_living_m" class="mini-line" inputmode="decimal" /><span>/月；保障</span><input type="text" id="p3_living_y" class="mini-line w-xs" inputmode="decimal" /><span>年；預估淨報酬率</span><input type="text" id="p3_living_r" class="mini-line w-xs" inputmode="decimal" /><span>%）</span>
+            <span>家用基金（$</span><input type="text" id="p3_living_m" class="mini-line" inputmode="decimal" /><span>元/月；保障</span><input type="text" id="p3_living_y" class="mini-line w-xs" inputmode="decimal" /><span>年；預估淨報酬率</span><input type="text" id="p3_living_r" class="mini-line w-xs" inputmode="decimal" /><span>%）</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d2_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d2_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val">
+            <div class="suffixed-box auto-input-wrap">
+              <input type="text" id="p3_d2_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
+              <button type="button" class="recalc-btn no-print" data-reset="p3_d2_s" title="重新自動計算">↻</button>
+            </div>
+          </div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d2_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc">
-            <span>住宅基金（1）房貸總額 $</span><input type="text" id="p3_mort_tot" class="mini-line" inputmode="decimal" /><span>；剩餘年期</span><input type="text" id="p3_mort_y" class="mini-line w-xs" inputmode="decimal" /><span>年；貸 $</span><input type="text" id="p3_mort_m" class="mini-line" inputmode="decimal" /><span>/月</span>
+            <span>住宅基金（1）房貸總額 $</span><input type="text" id="p3_mort_tot" class="mini-line" inputmode="decimal" /><span>萬；剩餘年期</span><input type="text" id="p3_mort_y" class="mini-line w-xs" inputmode="decimal" /><span>年；貸 $</span><input type="text" id="p3_mort_m" class="mini-line" inputmode="decimal" /><span>元/月</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d3_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d3_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val">
+            <div class="suffixed-box auto-input-wrap">
+              <input type="text" id="p3_d3_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
+              <button type="button" class="recalc-btn no-print" data-reset="p3_d3_s" title="重新自動計算">↻</button>
+            </div>
+          </div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d3_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc indent-desc">
-            <span>（2）房租 $</span><input type="text" id="p3_rent_m" class="mini-line" inputmode="decimal" /><span>/月</span>
+            <span>（2）房租 $</span><input type="text" id="p3_rent_m" class="mini-line" inputmode="decimal" /><span>元/月</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d4_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d4_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d4_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d4_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc">
             <span>教育基金（規劃年期</span><input type="text" id="p3_edu_y" class="mini-line w-xs" inputmode="decimal" /><span>年）</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d5_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d5_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d5_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d5_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc">
-            <span>貸款基金（貸款總額 $</span><input type="text" id="p3_loan_tot" class="mini-line" inputmode="decimal" /><span>；剩餘年期</span><input type="text" id="p3_loan_y" class="mini-line w-xs" inputmode="decimal" /><span>年）</span>
+            <span>貸款基金（貸款總額 $</span><input type="text" id="p3_loan_tot" class="mini-line" inputmode="decimal" /><span>萬；剩餘年期</span><input type="text" id="p3_loan_y" class="mini-line w-xs" inputmode="decimal" /><span>年）</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d6_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d6_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d6_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d6_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc"><span>最後基金</span></div>
-          <div class="col-val"><input type="text" id="p3_d7_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d7_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d7_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d7_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc"><span>緊急基金</span></div>
-          <div class="col-val"><input type="text" id="p3_d8_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d8_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d8_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d8_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
@@ -415,8 +433,8 @@
             <label class="chk-inline"><input type="checkbox" id="p3_other_short" /><span>短期規劃</span></label>
             <input type="text" id="p3_other_y" class="mini-line w-xs" inputmode="decimal" /><span>年</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_d9_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_d9_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d9_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_d9_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row total-row">
@@ -442,29 +460,37 @@
         <div class="grid-subhead">減）目前已有之準備</div>
 
         <div class="grid-row">
-          <div class="col-desc"><span>社會保險給付</span></div>
-          <div class="col-val"><input type="text" id="p3_p1_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_p1_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-desc">
+            <span>社會保險給付（勞保身故金：月投保薪資 $</span><input type="text" id="p3_labor_sal" class="mini-line w-sm" inputmode="decimal" placeholder="如45800" /><span>×</span><input type="text" id="p3_labor_mo" class="mini-line w-xs" inputmode="numeric" placeholder="35" /><span>個月；滿2年=喪葬5+遺屬30=35個月）</span>
+          </div>
+          <div class="col-val">
+            <div class="suffixed-box auto-input-wrap">
+              <input type="text" id="p3_p1_s" class="box-input num-input" inputmode="decimal" data-auto="true" />
+              <span class="box-suffix">萬</span>
+              <button type="button" class="recalc-btn no-print" data-reset="p3_p1_s" title="重新自動計算">↻</button>
+            </div>
+          </div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p1_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc"><span>其他人身保險給付 ── 終身保險</span></div>
-          <div class="col-val"><input type="text" id="p3_p2_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_p2_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p2_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p2_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc indent-desc">
             <span>定期保險（剩餘年期</span><input type="text" id="p3_term_y" class="mini-line w-xs" inputmode="decimal" /><span>年）</span>
           </div>
-          <div class="col-val"><input type="text" id="p3_p3_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_p3_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p3_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p3_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row">
           <div class="col-desc"><span>其他已預備穩定之現金</span></div>
-          <div class="col-val"><input type="text" id="p3_p4_s" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
-          <div class="col-val"><input type="text" id="p3_p4_p" class="box-input num-input" inputmode="decimal" placeholder="萬元" /></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p4_s" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
+          <div class="col-val"><div class="suffixed-box"><input type="text" id="p3_p4_p" class="box-input num-input" inputmode="decimal" /><span class="box-suffix">萬</span></div></div>
         </div>
 
         <div class="grid-row total-row">
@@ -595,7 +621,20 @@
           <div class="ci-label">個人醫療水準需求</div>
           <div class="ci-fields ci-split">
             <label>（往來醫院 <input type="text" id="p3_ci_hosp" class="box-input ci-inline-box" /></label>
-            <label>病房水準 <input type="text" id="p3_ci_ward" class="box-input ci-inline-box" />）</label>
+            <div class="ward-group">
+              <span>病房水準</span>
+              <select id="p3_ci_ward_type" class="inline-select ward-select" aria-label="病房等級">
+                <option value="">單人／雙人／健保</option>
+                <option value="單人">單人</option>
+                <option value="雙人">雙人</option>
+                <option value="健保">健保</option>
+              </select>
+              <div class="suffixed-box ward-amt-box">
+                <input type="text" id="p3_ci_ward" class="box-input num-input" inputmode="decimal" />
+                <span class="box-suffix">元/日</span>
+              </div>
+              <span>）</span>
+            </div>
           </div>
         </div>
         <div class="ci-row">

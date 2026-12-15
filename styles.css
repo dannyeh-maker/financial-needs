@@ -1110,6 +1110,25 @@ input[type="checkbox"]:checked::after {
 .ci-inline-box { flex: 1; min-width: 72px; }
 .ci-med-box { max-width: 160px; }
 
+.ward-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1.5 1 200px;
+  font-size: 0.88rem;
+}
+
+.ward-select {
+  min-height: 36px;
+  font-size: 14px;
+}
+
+.ward-amt-box {
+  width: 118px;
+  flex: 0 0 auto;
+}
+
 /* ==================== 第 5 頁：遺產稅 ==================== */
 .tax-switch-bar {
   background: var(--surface-cool);
@@ -2203,6 +2222,9 @@ input[type="checkbox"]:checked::after {
   .ci-grid { gap: 3px !important; margin-top: 4px !important; }
   .ci-row { flex-wrap: nowrap !important; }
   .ci-label { flex: 0 0 190px !important; font-size: 8.6pt !important; }
+  .ward-group { flex-wrap: nowrap !important; gap: 3px !important; font-size: 8.5pt !important; }
+  .ward-select { min-height: 18px !important; height: 19px !important; font-size: 8.5pt !important; }
+  .ward-amt-box { width: 82px !important; }
 
   /* 第 5 頁遺產稅 */
   .estate-grid { gap: 3px !important; }

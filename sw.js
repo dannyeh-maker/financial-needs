@@ -1,5 +1,5 @@
 // 修改此版號即可在日後改版時強制更新手機端離線快取
-const CACHE_VERSION = 'v1.0.5';
+const CACHE_VERSION = 'v1.0.6';
 const CACHE_NAME = `financial-needs-cache-${CACHE_VERSION}`;
 
 // 所有本地靜態資源（皆使用 ./ 相對路徑，相容 GitHub Pages 子目錄）

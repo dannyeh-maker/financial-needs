@@ -43,6 +43,7 @@
   const RESET_GROUPS = {
     'p2-income': ['p2_total_income', 'p2_total_saving'],
     p3: [
+      'p3_d1_s', 'p3_d2_s', 'p3_d3_s', 'p3_p1_s',
       'p3_demand_tot_s', 'p3_demand_tot_p',
       'p3_prep_tot_s', 'p3_prep_tot_p',
       'p3_fam_gap_s', 'p3_fam_gap_p',
@@ -192,7 +193,48 @@
     setAutoValue('p4_cur_age_p', spouseAge, 0);
   }
 
+  function calcMonthlyFundWan(monthlyRaw, years, ratePct) {
+    if (monthlyRaw === null || years === null || years <= 0) return null;
+    // 輸入 >= 100 視為元/月（換算萬元），< 100 視為萬/月
+    const monthlyWan = monthlyRaw >= 100 ? monthlyRaw / 10000 : monthlyRaw;
+    const annualWan = monthlyWan * 12;
+    const factor = ratePct !== null ? pvAnnuityFactor(ratePct, years) : years;
+    return factor !== null ? annualWan * factor : null;
+  }
+
   function calcPage3() {
+    // 孝養基金、家用基金（含複利／年金現值自動計算帶入本人）
+    const filialVal = calcMonthlyFundWan(getNum('p3_filial_m'), getNum('p3_filial_y'), getNum('p3_filial_r'));
+    if (filialVal !== null || getNum('p3_filial_m') === null) {
+      setAutoValue('p3_d1_s', filialVal);
+    }
+
+    const livingVal = calcMonthlyFundWan(getNum('p3_living_m'), getNum('p3_living_y'), getNum('p3_living_r'));
+    if (livingVal !== null || getNum('p3_living_m') === null) {
+      setAutoValue('p3_d2_s', livingVal);
+    }
+
+    // 住宅基金（1）：優先取房貸總額，若未填總額則依剩餘年期 × 月付額計算
+    const mortTot = getNum('p3_mort_tot');
+    const mortY = getNum('p3_mort_y');
+    const mortM = getNum('p3_mort_m');
+    let mortVal = null;
+    if (mortTot !== null) {
+      mortVal = mortTot >= 10000 ? mortTot / 10000 : mortTot;
+    } else if (mortM !== null && mortY !== null && mortY > 0) {
+      const mWan = mortM >= 100 ? mortM / 10000 : mortM;
+      mortVal = mWan * 12 * mortY;
+    }
+    setAutoValue('p3_d3_s', mortVal);
+
+    // 社會保險給付（勞保身故金：月投保薪資 × 給付月數，預設滿2年為 35 個月，換算萬元）
+    const laborSal = getNum('p3_labor_sal');
+    const laborMo = getNum('p3_labor_mo');
+    const laborVal = laborSal !== null
+      ? (laborSal * (laborMo ?? 35)) / 10000
+      : null;
+    setAutoValue('p3_p1_s', laborVal);
+
     ['s', 'p'].forEach((k) => {
       const demandIds = [
         `p3_d1_${k}`, `p3_d2_${k}`, `p3_d3_${k}`, `p3_d4_${k}`,
